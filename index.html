@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>งานกลุ่ม CONNEXTOR INNO WORKSHOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2340;--muted:#5b6082;--bg:#f5f3ff;--card:#ffffff;--line:#e6e3f5;
+  --g1:#7c3aed;--g2:#ec4899;--g3:#f97316;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.65}
+h1,h2,h3,.brand,.btn{font-family:"Mitr","Sarabun",sans-serif}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:44px 20px 70px;
+  background:linear-gradient(120deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero:before{width:340px;height:340px;right:-90px;top:-120px}
+.hero:after{width:220px;height:220px;left:-60px;bottom:-110px}
+.hero .in{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.brand{display:inline-block;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:999px;font-size:13px;letter-spacing:.5px}
+.hero h1{margin:14px 0 6px;font-size:clamp(24px,4vw,38px);font-weight:600;line-height:1.3}
+.hero p{margin:0;opacity:.95;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.pill{background:rgba(255,255,255,.95);color:var(--ink);border-radius:16px;padding:10px 16px;min-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.pill small{display:block;color:var(--muted);font-size:12px}
+.pill b{font-family:"Mitr";font-weight:500}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status{margin-right:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#a3a3a3}
+.dot.on{background:#10b981}.dot.off{background:#f59e0b}.dot.err{background:#ef4444}
+.btn{border:0;border-radius:12px;padding:8px 14px;font-size:14px;cursor:pointer;background:#eef0ff;color:#3730a3;transition:.15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(.97)}
+.btn.primary{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff}
+.btn.save{background:linear-gradient(120deg,#10b981,#06b6d4);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.btn.small{padding:4px 10px;font-size:13px;border-radius:9px}
+.btn.danger{background:#fee2e2;color:#b91c1c}
+.btn[hidden]{display:none}
+
+/* nav */
+.nav{max-width:1080px;margin:16px auto 0;padding:0 16px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:0 0 auto;text-decoration:none;color:#fff;font-family:"Mitr";font-size:13px;padding:8px 14px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+
+main{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border-radius:22px;margin:0 0 22px;box-shadow:0 10px 30px rgba(76,29,149,.08);overflow:hidden;border:1px solid var(--line)}
+.card .hd{display:flex;align-items:center;gap:14px;padding:16px 20px;color:#fff}
+.num{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-family:"Mitr";font-size:18px;flex:0 0 auto}
+.card h2{margin:0;font-size:20px;font-weight:500;flex:1}
+.card .bd{padding:18px 20px}
+.field{display:grid;grid-template-columns:230px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.field:last-child{border-bottom:0}
+.field .k{font-family:"Mitr";font-weight:500;color:var(--accent)}
+.field .v{white-space:pre-wrap}
+.para{margin:0 0 12px;white-space:pre-wrap}
+.lead{background:var(--soft);border-left:5px solid var(--accent);border-radius:14px;padding:14px 18px}
+
+table{width:100%;border-collapse:separate;border-spacing:0;margin:4px 0 14px;font-size:15px}
+th{background:var(--accent);color:#fff;font-family:"Mitr";font-weight:500;text-align:left;padding:10px 12px}
+th:first-child{border-top-left-radius:12px}th:last-child{border-top-right-radius:12px}
+td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line);white-space:pre-wrap}
+tr:nth-child(even) td{background:var(--soft)}
+.tw{overflow-x:auto}
+.items{counter-reset:it;list-style:none;margin:0;padding:0}
+.items li{counter-increment:it;position:relative;padding:12px 14px 12px 58px;margin-bottom:10px;background:var(--soft);border-radius:14px}
+.items li:before{content:counter(it);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Mitr"}
+.items b{font-family:"Mitr";font-weight:500}
+
+/* edit mode */
+textarea,input.t{width:100%;font:inherit;color:inherit;border:1.5px solid #d9d4f5;border-radius:10px;padding:8px 10px;background:#fffdf7;resize:vertical;min-height:40px}
+textarea:focus,input.t:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+td textarea{min-height:60px}
+.rowtools{white-space:nowrap;width:1%}
+.addrow{margin-top:-4px}
+body.editing .hero .pill{outline:2px dashed rgba(255,255,255,.8)}
+.dirty-note{display:none;color:#b45309;font-size:13px}
+body.dirty .dirty-note{display:inline}
+
+/* dialog */
+dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:92%;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(30,20,60,.45)}
+.dlg-hd{padding:16px 20px;color:#fff;background:linear-gradient(120deg,var(--g1),var(--g2));font-family:"Mitr"}
+.dlg-bd{padding:18px 20px}
+.dlg-bd label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+.dlg-ft{display:flex;justify-content:flex-end;gap:8px;padding:0 20px 18px}
+.hist{max-height:320px;overflow:auto;margin:0;padding:0;list-style:none}
+.hist li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1f2340;color:#fff;padding:12px 20px;border-radius:14px;transition:.3s;z-index:99;font-size:15px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
+
+@media (max-width:700px){
+  .field{grid-template-columns:1fr;gap:4px}
+  .pill{min-width:0;flex:1 1 100%}
+}
+@media print{
+  .bar,.nav,.rowtools,.addrow,.btn,footer{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .hero{padding:22px 16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card{box-shadow:none;break-inside:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr{break-inside:avoid}
+  main{padding-top:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <span class="brand" data-meta="badge"></span>
+    <h1 data-meta="title"></h1>
+    <p data-meta="subtitle"></p>
+    <div class="meta">
+      <div class="pill"><small>ประเด็นการขับเคลื่อน</small><b data-meta="issue"></b></div>
+      <div class="pill"><small>วันที่ทำกิจกรรม</small><b data-meta="date"></b></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar"><div class="in">
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">กำลังโหลด</span><span class="dirty-note">มีการแก้ไขที่ยังไม่บันทึก</span></div>
+  <button class="btn primary" id="btnEdit">แก้ไข</button>
+  <button class="btn save" id="btnSave" hidden>บันทึก</button>
+  <button class="btn ghost" id="btnCancel" hidden>ยกเลิก</button>
+  <button class="btn" id="btnHistory">ประวัติ</button>
+  <button class="btn" id="btnPrint">พิมพ์ / PDF</button>
+  <button class="btn" id="btnExport">ส่งออก JSON</button>
+  <button class="btn ghost" id="btnSettings">ตั้งค่า</button>
+</div></div>
+
+<nav class="nav" id="nav"></nav>
+<main id="main"></main>
+<footer id="footer"></footer>
+
+<dialog id="dlgPin">
+  <div class="dlg-hd">เข้าสู่โหมดแก้ไข</div>
+  <div class="dlg-bd">
+    <label for="inEditor">ชื่อผู้แก้ไข</label>
+    <input class="t" id="inEditor" placeholder="เช่น ผู้ประสานงานกลุ่ม">
+    <label for="inPin">รหัสแก้ไข</label>
+    <input class="t" id="inPin" type="password" autocomplete="off">
+    <div id="pinMsg" style="color:#b91c1c;font-size:14px;margin-top:8px"></div>
+  </div>
+  <div class="dlg-ft"><button class="btn ghost" data-close>ยกเลิก</button><button class="btn primary" id="btnPinOk">ยืนยัน</button></div>
+</dialog>
+
+<dialog id="dlgSave">
+  <div class="dlg-hd">บันทึกการแก้ไข</div>
+  <div class="dlg-bd">
+    <label for="inNote">หมายเหตุการแก้ไข (ไม่บังคับ)</label>
+    <input class="t" id="inNote" placeholder="เช่น ปรับตัวชี้วัดหัวข้อ 6">
+  </div>
+  <div class="dlg-ft"><button class="btn ghost" data-close>ยกเลิก</button><button class="btn save" id="btnSaveOk">บันทึก</button></div>
+</dialog>
+
+<dialog id="dlgHistory">
+  <div class="dlg-hd">ประวัติการบันทึก</div>
+  <div class="dlg-bd"><ul class="hist" id="histList"></ul></div>
+  <div class="dlg-ft"><button class="btn ghost" data-close>ปิด</button></div>
+</dialog>
+
+<dialog id="dlgSettings">
+  <div class="dlg-hd">ตั้งค่าการเชื่อมต่อ</div>
+  <div class="dlg-bd">
+    <label for="inApi">URL ของ Apps Script Web App</label>
+    <input class="t" id="inApi" placeholder="https://script.google.com/macros/s/.../exec">
+    <p style="font-size:14px;color:var(--muted);margin:10px 0 0">ถ้าเว้นว่างไว้ ระบบจะใช้ข้อมูลตั้งต้นและเก็บฉบับร่างไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+    <label>นำเข้าข้อมูลจากไฟล์ JSON</label>
+    <input type="file" id="inImport" accept="application/json">
+  </div>
+  <div class="dlg-ft"><button class="btn ghost" data-close>ปิด</button><button class="btn primary" id="btnSettingsOk">บันทึกการตั้งค่า</button></div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======================= การตั้งค่า ======================= */
+// ใส่ URL ของ Apps Script Web App ที่ Deploy แล้ว (หรือตั้งผ่านปุ่ม ตั้งค่า)
+const DEFAULT_API_URL = '';
+
+/* ===================== โครงสร้างหัวข้อ ===================== */
+const PALETTE = [
+  ['#7c3aed','#f3edff'],['#ec4899','#fdeef6'],['#0ea5e9','#e8f6fd'],['#10b981','#e7f8f1'],
+  ['#f59e0b','#fff6e3'],['#f97316','#fff0e6'],['#6366f1','#eef0ff'],['#14b8a6','#e6f8f6'],
+  ['#e11d48','#fdecef'],['#8b5cf6','#f2edff']
+];
+const SCHEMA = [
+  {id:'summary', num:'S', title:'บทสรุป', type:'paras'},
+  {id:'s1', num:'1', title:'ปัญหาและเป้าหมายร่วม', fields:[
+    ['problem','ปัญหาหรือความต้องการ'],['data','ข้อมูลจากการประเมินและสะท้อนคิด'],['goal','เป้าหมายร่วม'],['reason','เหตุผลที่ต้องร่วมมือ']]},
+  {id:'s2', num:'2', title:'แผนผังเครือข่าย', cols:['บุคคลหรือเครือข่าย','ความเชี่ยวชาญ','ทรัพยากร','บทบาทสนับสนุน'], fields:[
+    ['immediate','เครือข่ายที่ประสานได้ทันที'],['newNet','เครือข่ายใหม่ที่ควรเชื่อมโยง'],['core','ภาคีหลัก']]},
+  {id:'s3', num:'3', title:'บทบาท CONNECTOR', fields:[
+    ['connect','Connect People\nจะเชื่อมโยงใคร'],['organize','Organize Networks\nจัดเครือข่ายให้ร่วมงานอย่างไร'],
+    ['navigate','Navigate Resources\nระดมและใช้ทรัพยากรอย่างไร'],['negotiate','Negotiate Collaboration\nสร้างความเข้าใจและข้อตกลงอย่างไร'],
+    ['enable','Enable Collective Action\nทำให้ลงมืออย่างต่อเนื่องอย่างไร']]},
+  {id:'s4', num:'4', title:'กลยุทธ์ความร่วมมือ', cols:['ประเด็น','แนวทาง','ผู้รับผิดชอบ'], fields:[['factors','ปัจจัยสนับสนุนและอุปสรรค']]},
+  {id:'s5', num:'5', title:'แผนปฏิบัติการ', cols:['กิจกรรม','ภาคี','ผู้ประสานงาน','ระยะเวลา','ผลที่คาดหวัง'], fields:[
+    ['resources','ทรัพยากรที่ต้องใช้'],['channels','ช่องทางสื่อสาร'],['owner','ผู้รับผิดชอบหลัก']]},
+  {id:'s6', num:'6', title:'ตัวชี้วัด ค่าเป้าหมาย และหลักฐาน', cols:['ด้าน','ตัวชี้วัด','ค่าเป้าหมาย','หลักฐาน']},
+  {id:'s7', num:'7', title:'พันธสัญญา', fieldsFirst:[['agreement','ข้อตกลงร่วม']], cols:['สมาชิก','งานที่รับผิดชอบ','กำหนดเวลา'], fields:[
+    ['coordinator','ผู้ประสานงานหลักและช่องทางติดตาม'],['schedule','กำหนดติดตามความก้าวหน้า']]},
+  {id:'s8', num:'8', title:'สรุปเพื่อนำเสนอ', fields:[
+    ['partners','ภาคีสำคัญที่เชื่อมโยงได้'],['method','วิธีประสานงานที่ได้ผลที่สุด'],['collab','ความร่วมมือที่เกิดขึ้นหรือคาดหวัง'],
+    ['outcome','ผลลัพธ์จากการทำงานร่วมกัน'],['topic','หัวข้อนำเสนอ'],['signer','ลงชื่อผู้แทนกลุ่ม'],['signDate','วันที่']]},
+  {id:'improve', num:'!', title:'สิ่งที่ควรปรับปรุงก่อนนำไปใช้', type:'items', fields:[['note','ข้อสังเกต']]}
+];
+
+/* ======================= ข้อมูลตั้งต้น ======================= */
+const DEFAULT_DATA = {
+  meta:{
+    badge:'CONNEXTOR INNO WORKSHOP',
+    title:'แบบบันทึกงานกลุ่ม การขับเคลื่อนนวัตกรรมการนิเทศ',
+    subtitle:'การขับเคลื่อนนวัตกรรมการนิเทศผ่านเครือข่ายความร่วมมือ',
+    issue:'นวัตกรรมการนิเทศสู่คุณภาพผู้เรียน',
+    date:'20 ธันวาคม 2569'
+  },
+  summary:{paras:[
+    'การขับเคลื่อนครั้งนี้ใช้ประเด็นนวัตกรรมการนิเทศสู่คุณภาพผู้เรียน เหตุผลคือการนิเทศยังใช้รูปแบบเดิม และยังไม่มีเครื่องมือที่ใช้ได้กับครูซึ่งมีความพร้อมด้านเทคโนโลยีต่างกัน ผลการประเมินความต้องการจำเป็นก็ยืนยันเรื่องนี้ เพราะสมรรถนะที่ต้องพัฒนาเร่งด่วนคือ INNOVATOR IMPACT CREATOR และ DATA-DRIVEN กลุ่มจึงตั้งเป้าหมายร่วมไว้ว่า ภายในภาคเรียนที่ 1/2570 จะมีนวัตกรรมการนิเทศอย่างน้อยหนึ่งรูปแบบที่ผ่านการทดลองใช้ และครูในสถานศึกษาเป้าหมายนำไปใช้จนผู้เรียนมีผลลัพธ์ตามเป้าหมายของโรงเรียนและเขตพื้นที่',
+    'การดำเนินงานอาศัยบทบาท CONNECTOR ในการเชื่อมภาคีหลัก ได้แก่ ศึกษานิเทศก์ ผู้บริหารสถานศึกษา และครูแกนนำ ร่วมกับกลุ่ม DLICT มหาวิทยาลัยในพื้นที่ และหน่วยศึกษานิเทศก์ สพฐ. กลุ่มทำงานผ่าน PLC ระบบพี่เลี้ยง และคลังเครื่องมือนิเทศกลาง แผนเริ่มด้วยการทำข้อตกลงร่วมและวิเคราะห์ข้อมูล SAR จากนั้นออกแบบนวัตกรรมโดยใช้ AI และให้ผู้ทรงคุณวุฒิตรวจสอบ แล้วจึงทดลองใช้ในสถานศึกษาและติดตามผล ก่อนเผยแพร่ในเดือนกันยายน 2570 ความสำเร็จวัดจากภาคีที่ร่วมลงนามอย่างน้อย 5 ภาคี การเข้าร่วมและการดำเนินกิจกรรมตามแผนไม่น้อยกว่าร้อยละ 80 และครูที่นำนวัตกรรมไปใช้ไม่น้อยกว่าร้อยละ 80 พร้อมกับผลสัมฤทธิ์ของผู้เรียนที่สูงขึ้นเมื่อเทียบกับก่อนการนิเทศ'
+  ]},
+  s1:{fields:{
+    problem:'การนิเทศยังใช้รูปแบบเดิม ขาดนวัตกรรมและเครื่องมือที่ใช้ได้กับครูที่มีความพร้อมด้านเทคโนโลยีแตกต่างกัน ผลการนิเทศจึงยังเชื่อมโยงถึงคุณภาพผู้เรียนได้ไม่ชัดเจน',
+    data:'สมรรถนะที่มีค่า PNI สูงสุดคือ INNOVATOR (0.250) IMPACT CREATOR (0.219) และ DATA-DRIVEN (0.206) ส่วนจุดแข็งที่ใช้เป็นฐานได้คือ ETHICAL PROFESSIONAL COACH และ COLLABORATOR',
+    goal:'ภายในภาคเรียนที่ 1/2570 เครือข่ายมีนวัตกรรมการนิเทศที่ผ่านการทดลองใช้อย่างน้อย 1 รูปแบบ และครูในสถานศึกษาเป้าหมายนำไปใช้จนผลลัพธ์ผู้เรียนเป็นไปตามเป้าหมายของโรงเรียนและเขตพื้นที่',
+    reason:'ไม่มีหน่วยใดมีความรู้ เครื่องมือ งบประมาณ และพื้นที่ทดลองครบในหน่วยเดียว การรวมความเชี่ยวชาญของศึกษานิเทศก์ ผู้บริหาร ครูแกนนำ และภาคีภายนอก ทำให้สร้างนวัตกรรมได้เร็วและขยายผลได้กว้างกว่า'}},
+  s2:{rows:[
+    ['ศึกษานิเทศก์ในกลุ่ม','การนิเทศ การโค้ช การออกแบบเครื่องมือ','องค์ความรู้ เครื่องมือนิเทศเดิม','ออกแบบนวัตกรรม ประสานงาน และติดตามผล'],
+    ['ผู้บริหารสถานศึกษาเป้าหมาย','การบริหารวิชาการ การนิเทศภายใน','บุคลากร เวลา พื้นที่ทดลอง','อนุญาตและสนับสนุนการทดลองใช้ในโรงเรียน'],
+    ['ครูแกนนำและเครือข่าย PLC','การจัดการเรียนรู้ในชั้นเรียน','ประสบการณ์จริง ชั้นเรียนทดลอง','ทดลองใช้ ให้ข้อมูลย้อนกลับ และเป็นพี่เลี้ยงครูคนอื่น'],
+    ['กลุ่ม DLICT และกลุ่มนโยบายและแผน สพป.','เทคโนโลยี ข้อมูล และงบประมาณ','ระบบข้อมูล แพลตฟอร์มดิจิทัล งบโครงการ','สนับสนุนเครื่องมือดิจิทัล ข้อมูล และงบประมาณ'],
+    ['มหาวิทยาลัยหรือสถาบันอุดมศึกษาในพื้นที่','การวิจัยและประเมินผล','ผู้ทรงคุณวุฒิ องค์ความรู้ทางวิชาการ','ตรวจสอบคุณภาพนวัตกรรมและร่วมวิจัย'],
+    ['หน่วยศึกษานิเทศก์ สพฐ. (ส่วนกลาง)','นโยบายและมาตรฐานการนิเทศ','เอกสารแนวทาง การอบรม','ให้คำปรึกษาและสนับสนุนจากส่วนกลาง'],
+    ['องค์กรปกครองส่วนท้องถิ่นและชุมชน','ทรัพยากรท้องถิ่น','งบประมาณ แหล่งเรียนรู้','ระดมทรัพยากรและสนับสนุนกิจกรรมผู้เรียน']],
+    fields:{
+    immediate:'ศึกษานิเทศก์ในกลุ่ม ผู้บริหารและครูแกนนำในสถานศึกษาเป้าหมาย เครือข่าย PLC กลุ่ม DLICT',
+    newNet:'มหาวิทยาลัยในพื้นที่ เครือข่ายนวัตกรรมการศึกษาข้ามเขตพื้นที่ องค์กรปกครองส่วนท้องถิ่น',
+    core:'ศึกษานิเทศก์ ผู้บริหารสถานศึกษา และครูแกนนำ'}},
+  s3:{fields:{
+    connect:'เชื่อมศึกษานิเทศก์กับผู้บริหารและครูแกนนำในสถานศึกษาเป้าหมาย และเชื่อมครูที่มีแนวปฏิบัติที่ดีกับครูที่ต้องการพัฒนา ผ่าน PLC ข้ามโรงเรียน',
+    organize:'แบ่งเป็นทีมย่อยตามกลุ่มสาระหรือเครือข่ายโรงเรียน แต่ละทีมมีศึกษานิเทศก์เป็นพี่เลี้ยงและครูแกนนำเป็นผู้ประสาน กำหนดบทบาทและปฏิทินร่วมกัน',
+    navigate:'สำรวจทรัพยากรของแต่ละภาคี ใช้งบโครงการที่มีอยู่ ใช้แพลตฟอร์มดิจิทัลและ AI เพื่อลดต้นทุน และจัดคลังเครื่องมือนิเทศกลางให้ทุกคนใช้ร่วมกัน',
+    negotiate:'ประชุมชี้แจงเป้าหมายร่วม ทำข้อตกลงบทบาท ระยะเวลา และผลลัพธ์ที่คาดหวังเป็นลายลักษณ์อักษร โดยยึดประโยชน์ของผู้เรียนเป็นหลัก',
+    enable:'ติดตามรายเดือน คืนข้อมูลผลการทดลองใช้ให้ทุกภาคี เผยแพร่ผลงานที่สำเร็จ และยกย่องครูและโรงเรียนที่มีผลงาน'}},
+  s4:{rows:[
+    ['รูปแบบ','ประชุมร่วม เครือข่ายวิชาการ PLC พี่เลี้ยง และเครือข่ายดิจิทัล','ผู้ประสานงานกลุ่ม'],
+    ['การสื่อสาร','กลุ่มไลน์ของเครือข่าย ประชุมออนไลน์รายเดือน และหนังสือราชการเมื่อต้องขอความร่วมมืออย่างเป็นทางการ','ผู้ประสานงานกลุ่ม'],
+    ['การประสานงาน','กำหนดผู้ประสานงานประจำทีมย่อยและปฏิทินงานร่วม','ศึกษานิเทศก์พี่เลี้ยงแต่ละทีม'],
+    ['การแบ่งปันทรัพยากร','คลังเครื่องมือนิเทศออนไลน์ใน Google Drive หรือเว็บไซต์ของเครือข่าย','ผู้แทนกลุ่ม DLICT'],
+    ['การติดตามความร่วมมือ','แบบติดตามรายเดือนและการสะท้อนผลใน PLC ทุกระยะ','ผู้ประสานงานกลุ่ม']],
+    fields:{factors:'ปัจจัยสนับสนุน ได้แก่ การมีส่วนร่วมของทุกภาคส่วน เครือข่ายเดิมที่ทำงานร่วมกันอยู่แล้ว และงบประมาณบางโครงการ อุปสรรค ได้แก่ ความพร้อมด้านเทคโนโลยีของครูที่แตกต่างกัน ภาระงานที่มาก และงบประมาณที่ไม่ต่อเนื่อง กลุ่มจึงควรเริ่มจากเครื่องมือที่ใช้ง่ายและมีพี่เลี้ยงช่วยครูที่ยังไม่พร้อม'}},
+  s5:{rows:[
+    ['ประชุมชี้แจงและทำข้อตกลงความร่วมมือ','ศึกษานิเทศก์ ผู้บริหาร ครูแกนนำ','ผู้ประสานงานกลุ่ม','ม.ค. 2570','ภาคีเข้าใจเป้าหมายและลงนามข้อตกลงร่วม'],
+    ['วิเคราะห์ข้อมูล SAR ผลสัมฤทธิ์ และผลการนิเทศเดิม','ศึกษานิเทศก์ กลุ่มนโยบายและแผน ผู้บริหาร','ศึกษานิเทศก์ด้านข้อมูล','ม.ค. ถึง ก.พ. 2570','ได้ประเด็นปัญหาและข้อมูลฐานก่อนนิเทศ'],
+    ['ออกแบบนวัตกรรมการนิเทศและเครื่องมือ โดยใช้ AI ช่วยวิเคราะห์และผลิตสื่อ','ศึกษานิเทศก์ กลุ่ม DLICT มหาวิทยาลัย','ศึกษานิเทศก์พี่เลี้ยง','ก.พ. ถึง มี.ค. 2570','ได้ต้นแบบนวัตกรรม 1 รูปแบบ พร้อมคู่มือและเครื่องมือ'],
+    ['ตรวจสอบคุณภาพนวัตกรรมโดยผู้ทรงคุณวุฒิ','มหาวิทยาลัย ผู้เชี่ยวชาญ','ผู้ประสานงานกลุ่ม','มี.ค. 2570','นวัตกรรมผ่านการตรวจสอบและปรับปรุงแล้ว'],
+    ['ทดลองใช้ในสถานศึกษาเป้าหมาย ร่วมกับการโค้ชและ PLC','ศึกษานิเทศก์ ผู้บริหาร ครูแกนนำ','ศึกษานิเทศก์พี่เลี้ยงแต่ละทีม','พ.ค. ถึง ส.ค. 2570','ครูนำไปใช้ในชั้นเรียนและมีบันทึก PLC ทุกรอบ'],
+    ['ติดตาม ประเมินผล และปรับปรุงนวัตกรรม','ทุกภาคี','ผู้ประสานงานกลุ่ม','ส.ค. 2570','ได้ผลการประเมินต่อครูและผู้เรียน และฉบับปรับปรุง'],
+    ['เผยแพร่ผลงานและแลกเปลี่ยนเรียนรู้','ทุกภาคี อปท. ชุมชน','ผู้แทนกลุ่ม','ก.ย. 2570','มีเวทีนำเสนอและเผยแพร่ผ่านช่องทางของเครือข่าย']],
+    fields:{
+    resources:'งบประมาณจัดประชุมและเวทีเผยแพร่ ค่าเดินทางลงพื้นที่ แพลตฟอร์มดิจิทัล เครื่องมือ AI ผู้ทรงคุณวุฒิ และเวลาของครูแกนนำ',
+    channels:'กลุ่มไลน์เครือข่าย ประชุมออนไลน์ คลังเอกสารใน Google Drive และหนังสือราชการ',
+    owner:'ผู้ประสานงานกลุ่ม (ระบุชื่อ)'}},
+  s6:{rows:[
+    ['การเชื่อมโยงเครือข่าย','จำนวนภาคีที่ร่วมลงนามข้อตกลง','อย่างน้อย 5 ภาคี','บันทึกข้อตกลงความร่วมมือ ทำเนียบเครือข่าย'],
+    ['การมีส่วนร่วม','ร้อยละของภาคีที่เข้าร่วมกิจกรรมตามแผน','ไม่น้อยกว่าร้อยละ 80','รายชื่อผู้เข้าร่วม บันทึก PLC ภาพกิจกรรม'],
+    ['การใช้ทรัพยากรร่วมกัน','จำนวนเครื่องมือและสื่อในคลังกลางที่ภาคีนำไปใช้','อย่างน้อย 10 รายการ','สถิติการใช้คลังเครื่องมือ บันทึกการยืมใช้'],
+    ['การดำเนินงานร่วมกัน','ร้อยละของกิจกรรมที่ดำเนินการได้ตามกำหนด','ไม่น้อยกว่าร้อยละ 80','รายงานติดตามรายเดือน'],
+    ['ผลลัพธ์การขับเคลื่อน','ร้อยละของครูที่นำนวัตกรรมไปใช้ และผลสัมฤทธิ์ผู้เรียนที่สูงขึ้น','ครูไม่น้อยกว่าร้อยละ 80 และผู้เรียนมีผลสัมฤทธิ์สูงขึ้นเมื่อเทียบกับก่อนนิเทศ','ผลการทดสอบก่อนและหลัง SAR ของสถานศึกษา รายงานผลการใช้นวัตกรรม']]},
+  s7:{rows:[
+    ['นายรณชัย จันทร์แก้ว','ออกแบบนวัตกรรมการนิเทศ โค้ชครู และขับเคลื่อน PLC ในสถานศึกษาเป้าหมาย','ก.พ. ถึง ส.ค. 2570'],
+    ['ศึกษานิเทศก์ด้านข้อมูล (ระบุชื่อ)','วิเคราะห์ข้อมูลก่อนและหลังการนิเทศ','ม.ค. และ ส.ค. 2570'],
+    ['ผู้แทนกลุ่ม DLICT (ระบุชื่อ)','จัดทำคลังเครื่องมือดิจิทัลและสนับสนุนการใช้ AI','ก.พ. ถึง ก.ย. 2570'],
+    ['ผู้บริหารสถานศึกษาเป้าหมาย (ระบุชื่อ)','อำนวยความสะดวกและนิเทศภายใน','พ.ค. ถึง ส.ค. 2570'],
+    ['ครูแกนนำ (ระบุชื่อ)','ทดลองใช้นวัตกรรมและบันทึกผล','พ.ค. ถึง ส.ค. 2570']],
+    fields:{
+    agreement:'ภาคีทุกฝ่ายร่วมพัฒนาและใช้นวัตกรรมการนิเทศ แบ่งปันข้อมูลและทรัพยากรอย่างเปิดเผย เข้าร่วมกิจกรรมตามแผน และยึดคุณภาพผู้เรียนเป็นเป้าหมายสูงสุด',
+    coordinator:'ผู้ประสานงานกลุ่ม ติดตามผ่านกลุ่มไลน์เครือข่ายและแบบติดตามออนไลน์',
+    schedule:'ทุกสิ้นเดือน และสรุปผลรายภาคเรียนในเดือนมีนาคมและกันยายน 2570'}},
+  s8:{fields:{
+    partners:'ศึกษานิเทศก์ ผู้บริหารและครูแกนนำในสถานศึกษาเป้าหมาย กลุ่ม DLICT มหาวิทยาลัยในพื้นที่ และหน่วยศึกษานิเทศก์ สพฐ.',
+    method:'PLC ร่วมกับระบบพี่เลี้ยง ซึ่งเชื่อมศึกษานิเทศก์กับครูในพื้นที่จริงและติดตามผลได้ต่อเนื่อง',
+    collab:'ข้อตกลงร่วมพัฒนานวัตกรรมการนิเทศ คลังเครื่องมือนิเทศกลาง และเวทีแลกเปลี่ยนเรียนรู้ข้ามสถานศึกษา',
+    outcome:'นวัตกรรมการนิเทศ 1 รูปแบบที่ผ่านการทดลองใช้ ครูมีศักยภาพจัดการเรียนรู้สูงขึ้น และคุณภาพผู้เรียนเป็นไปตามเป้าหมาย',
+    topic:'เชื่อมเครือข่าย สร้างนวัตกรรมการนิเทศ พัฒนาครูสู่คุณภาพผู้เรียน',
+    signer:'(ระบุชื่อผู้แทนกลุ่ม)',
+    signDate:'20 ธันวาคม 2569'}},
+  improve:{items:[
+    ['ระบุนวัตกรรมให้ชัดเจน','แผนตอนนี้ยังเขียนว่า นวัตกรรมการนิเทศ 1 รูปแบบ โดยไม่บอกว่าเป็นอะไร ควรตั้งชื่อรูปแบบ บอกขั้นตอนการนิเทศ และบอกว่าใช้เครื่องมือหรือ AI ช่วยในขั้นไหน เพราะกิจกรรมและตัวชี้วัดทั้งหมดผูกอยู่กับนวัตกรรมนี้'],
+    ['กำหนดกลุ่มเป้าหมายเป็นตัวเลข','ระบุจำนวนสถานศึกษา จำนวนครู กลุ่มสาระ และระดับชั้นที่จะทดลองใช้ ถ้าไม่มีจำนวนตั้งต้น ค่าร้อยละ 80 ในตัวชี้วัดก็คำนวณไม่ได้'],
+    ['ทำให้ตัวชี้วัดผลลัพธ์วัดได้จริง','ข้อความ ผลสัมฤทธิ์สูงขึ้น ยังกว้างเกินไป ควรบอกว่าวัดด้วยแบบทดสอบใด เก็บข้อมูลฐานเมื่อไร และตั้งเป้าว่าจะเพิ่มขึ้นเท่าไร'],
+    ['ยืนยันภาคีจริงก่อน','ตอนนี้มหาวิทยาลัยในพื้นที่ องค์กรปกครองส่วนท้องถิ่น และหน่วยศึกษานิเทศก์ สพฐ. ยังเป็นภาคีที่คาดหวังเท่านั้น ควรติดต่อและได้คำตอบรับก่อน แล้วเติมชื่อผู้รับผิดชอบให้ครบทุกช่อง'],
+    ['ระบุแหล่งงบประมาณ','บอกให้ชัดว่าใช้งบโครงการใดและวงเงินเท่าไร โดยเฉพาะค่าเดินทางลงพื้นที่ ค่าตอบแทนผู้ทรงคุณวุฒิ และค่าจัดเวทีเผยแพร่'],
+    ['วางแนวปฏิบัติการใช้ AI และข้อมูลผู้เรียน','การใช้ AI วิเคราะห์ข้อมูลผู้เรียนต้องสอดคล้องกับ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล ควรกำหนดว่าข้อมูลใดใช้ได้ และต้องปกปิดตัวตนอย่างไร']],
+    fields:{note:'ข้อ 1 และข้อ 3 เร่งด่วนที่สุด เพราะผู้ทรงคุณวุฒิจะใช้สองเรื่องนี้ตรวจสอบคุณภาพของแผนในเดือนมีนาคม 2570'}},
+  footer:'CONNEXTOR INNO WORKSHOP  สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครศรีธรรมราช เขต 1'
+};
+
+/* ========================= สถานะ ========================= */
+const LS_API='cx_api', LS_DRAFT='cx_draft', SS_PIN='cx_pin', SS_EDITOR='cx_editor';
+let data = clone(DEFAULT_DATA), saved = clone(DEFAULT_DATA), editing = false, online = false;
+const $ = s => document.querySelector(s);
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function ssSet(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function apiUrl(){return (lsGet(LS_API)||DEFAULT_API_URL||'').trim()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+function setStatus(kind,text){$('#dot').className='dot '+kind;$('#statusText').textContent=text}
+function fmtDate(d){if(!d)return'';const x=new Date(d);return isNaN(x)?String(d):x.toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}
+
+/* ใส่ข้อมูลที่ขาดจากค่าตั้งต้น เพื่อรองรับโครงสร้างที่เพิ่มภายหลัง */
+function normalize(d){
+  const out = clone(DEFAULT_DATA);
+  if(!d||typeof d!=='object') return out;
+  out.meta = Object.assign(out.meta, d.meta||{});
+  if(d.footer!=null) out.footer=d.footer;
+  SCHEMA.forEach(s=>{
+    const src=d[s.id]; if(!src) return;
+    if(src.paras) out[s.id].paras=src.paras;
+    if(src.rows) out[s.id].rows=src.rows;
+    if(src.items) out[s.id].items=src.items;
+    if(src.fields) out[s.id].fields=Object.assign(out[s.id].fields||{},src.fields);
+  });
+  return out;
+}
+
+/* ========================= แสดงผล ========================= */
+function render(){
+  document.body.classList.toggle('editing',editing);
+  document.querySelectorAll('[data-meta]').forEach(el=>{
+    const k=el.dataset.meta;
+    el.innerHTML = editing
+      ? `<input class="t" data-bind="meta.${k}" value="${esc(data.meta[k])}" style="background:rgba(255,255,255,.95);color:#1f2340">`
+      : esc(data.meta[k]);
+  });
+  $('#nav').innerHTML = SCHEMA.map((s,i)=>`<a href="#${s.id}" style="background:${PALETTE[i%PALETTE.length][0]}">${s.num==='S'||s.num==='!'?'':s.num+' '}${esc(s.title)}</a>`).join('');
+  $('#main').innerHTML = SCHEMA.map((s,i)=>card(s,i)).join('');
+  $('#footer').innerHTML = editing
+    ? `<input class="t" data-bind="footer" value="${esc(data.footer)}">`
+    : esc(data.footer);
+  ['btnSave','btnCancel'].forEach(id=>$('#'+id).hidden=!editing);
+  $('#btnEdit').hidden=editing;
+  autoGrow();
+}
+
+function card(s,i){
+  const [accent,soft]=PALETTE[i%PALETTE.length];
+  const d=data[s.id]||{};
+  let body='';
+  if(s.fieldsFirst) body+=fieldsHtml(s.id,s.fieldsFirst,d);
+  if(s.type==='paras') body+=parasHtml(s.id,d.paras||[]);
+  if(s.type==='items') body+=itemsHtml(s.id,d.items||[]);
+  if(s.cols) body+=tableHtml(s.id,s.cols,d.rows||[]);
+  if(s.fields) body+=fieldsHtml(s.id,s.fields,d);
+  return `<section class="card" id="${s.id}" style="--accent:${accent};--soft:${soft}">
+    <div class="hd" style="background:linear-gradient(120deg,${accent},${shade(accent)})"><div class="num">${s.num}</div><h2>${esc(s.title)}</h2></div>
+    <div class="bd">${body}</div></section>`;
+}
+function shade(hex){const n=parseInt(hex.slice(1),16);const r=Math.min(255,(n>>16)+40),g=Math.min(255,((n>>8)&255)+40),b=Math.min(255,(n&255)+40);return `rgb(${r},${g},${b})`}
+
+function fieldsHtml(id,fields,d){
+  const f=d.fields||{};
+  return fields.map(([k,label])=>`<div class="field"><div class="k">${esc(label).replace(/\n/g,'<br>')}</div>
+    <div class="v">${editing?`<textarea data-bind="${id}.fields.${k}">${esc(f[k])}</textarea>`:esc(f[k])}</div></div>`).join('');
+}
+function parasHtml(id,paras){
+  if(!editing) return `<div class="lead">${paras.map(p=>`<p class="para">${esc(p)}</p>`).join('')}</div>`;
+  return paras.map((p,i)=>`<div style="display:flex;gap:8px;margin-bottom:10px"><textarea data-bind="${id}.paras.${i}">${esc(p)}</textarea>
+    <button class="btn small danger" data-act="delPara" data-id="${id}" data-i="${i}">ลบ</button></div>`).join('')
+    +`<button class="btn small addrow" data-act="addPara" data-id="${id}">เพิ่มย่อหน้า</button>`;
+}
+function itemsHtml(id,items){
+  if(!editing) return `<ol class="items">${items.map(([t,x])=>`<li><b>${esc(t)}</b><br>${esc(x)}</li>`).join('')}</ol>`;
+  return tableHtml(id,['ประเด็น','รายละเอียด'],items,'items');
+}
+function tableHtml(id,cols,rows,key='rows'){
+  const head=`<tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}${editing?'<th class="rowtools"></th>':''}</tr>`;
+  const bodyRows=rows.map((r,ri)=>`<tr>${cols.map((c,ci)=>`<td>${editing?`<textarea data-bind="${id}.${key}.${ri}.${ci}">${esc(r[ci])}</textarea>`:esc(r[ci])}</td>`).join('')}
+    ${editing?`<td class="rowtools"><button class="btn small" data-act="up" data-id="${id}" data-key="${key}" data-i="${ri}">ขึ้น</button>
+    <button class="btn small danger" data-act="delRow" data-id="${id}" data-key="${key}" data-i="${ri}">ลบ</button></td>`:''}</tr>`).join('');
+  return `<div class="tw"><table>${head}${bodyRows}</table></div>`
+    +(editing?`<button class="btn small addrow" data-act="addRow" data-id="${id}" data-key="${key}" data-n="${cols.length}">เพิ่มแถว</button><div style="height:12px"></div>`:'');
+}
+
+function autoGrow(){document.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'})}
+
+/* ========================= แก้ไข ========================= */
+function setPath(path,val){
+  const ks=path.split('.');let o=data;
+  for(let i=0;i<ks.length-1;i++){const k=ks[i];if(o[k]==null)o[k]=/^\d+$/.test(ks[i+1])?[]:{};o=o[k]}
+  o[ks[ks.length-1]]=val;
+}
+document.addEventListener('input',e=>{
+  const b=e.target.dataset&&e.target.dataset.bind; if(!b) return;
+  setPath(b,e.target.value); markDirty(true);
+  if(e.target.tagName==='TEXTAREA'){e.target.style.height='auto';e.target.style.height=(e.target.scrollHeight+4)+'px'}
+});
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-act]'); if(!btn) return;
+  const {act,id,key,i,n}=btn.dataset; const sec=data[id];
+  if(act==='addRow'){(sec[key]=sec[key]||[]).push(Array(Number(n)).fill(''))}
+  if(act==='delRow'){if(!confirm('ลบแถวนี้หรือไม่'))return;sec[key].splice(Number(i),1)}
+  if(act==='up'){const k=Number(i);if(k>0){const a=sec[key];[a[k-1],a[k]]=[a[k],a[k-1]]}}
+  if(act==='addPara'){(sec.paras=sec.paras||[]).push('')}
+  if(act==='delPara'){if(!confirm('ลบย่อหน้านี้หรือไม่'))return;sec.paras.splice(Number(i),1)}
+  markDirty(true); render();
+});
+function markDirty(v){document.body.classList.toggle('dirty',v);if(v)lsSet(LS_DRAFT,JSON.stringify(data))}
+
+/* ========================= API ========================= */
+async function apiGet(params){
+  const u=new URL(apiUrl());Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
+  const r=await fetch(u.toString());return r.json();
+}
+async function apiPost(body){
+  const r=await fetch(apiUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  return r.json();
+}
+async function load(){
+  if(!apiUrl()){
+    online=false;
+    const draft=lsGet(LS_DRAFT);
+    data=normalize(draft?JSON.parse(draft):DEFAULT_DATA); saved=clone(data);
+    setStatus('off','ยังไม่ได้เชื่อมต่อ Google Sheet ใช้ข้อมูลในเบราว์เซอร์นี้');
+    render(); return;
+  }
+  setStatus('','กำลังโหลดจาก Google Sheet');
+  try{
+    const res=await apiGet({action:'get'});
+    if(!res.ok) throw new Error(res.error);
+    online=true;
+    data=normalize(res.data||DEFAULT_DATA); saved=clone(data);
+    setStatus('on', res.updatedAt?`เชื่อมต่อแล้ว  บันทึกล่าสุด ${fmtDate(res.updatedAt)}${res.updatedBy?' โดย '+res.updatedBy:''}`:'เชื่อมต่อแล้ว  ยังไม่มีข้อมูลในชีต แสดงข้อมูลตั้งต้น');
+  }catch(err){
+    online=false; data=normalize(DEFAULT_DATA); saved=clone(data);
+    setStatus('err','เชื่อมต่อไม่สำเร็จ แสดงข้อมูลตั้งต้น');
+  }
+  render();
+}
+
+/* ========================= ปุ่ม ========================= */
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+$('#btnEdit').onclick=()=>{
+  if(!online){editing=true;render();toast('โหมดแก้ไขในเบราว์เซอร์ ข้อมูลจะยังไม่ขึ้น Google Sheet');return}
+  if(ssGet(SS_PIN)){editing=true;render();return}
+  $('#inEditor').value=ssGet(SS_EDITOR)||'';$('#inPin').value='';$('#pinMsg').textContent='';$('#dlgPin').showModal();
+};
+$('#btnPinOk').onclick=async()=>{
+  const pin=$('#inPin').value.trim(); if(!pin){$('#pinMsg').textContent='กรุณากรอกรหัสแก้ไข';return}
+  $('#pinMsg').textContent='กำลังตรวจสอบ';
+  try{
+    const r=await apiPost({action:'checkPin',pin});
+    if(!r.ok){$('#pinMsg').textContent='รหัสแก้ไขไม่ถูกต้อง';return}
+    ssSet(SS_PIN,pin);ssSet(SS_EDITOR,$('#inEditor').value.trim());
+    $('#dlgPin').close();editing=true;render();
+  }catch(e){$('#pinMsg').textContent='เชื่อมต่อไม่สำเร็จ'}
+};
+$('#btnCancel').onclick=()=>{
+  if(document.body.classList.contains('dirty')&&!confirm('ยกเลิกการแก้ไขทั้งหมดหรือไม่'))return;
+  data=clone(saved);editing=false;markDirty(false);lsSet(LS_DRAFT,online?null:JSON.stringify(saved));render();
+};
+$('#btnSave').onclick=()=>{
+  if(!online){saved=clone(data);lsSet(LS_DRAFT,JSON.stringify(data));markDirty(false);editing=false;render();toast('บันทึกไว้ในเบราว์เซอร์นี้แล้ว');return}
+  $('#inNote').value='';$('#dlgSave').showModal();
+};
+$('#btnSaveOk').onclick=async()=>{
+  const b=$('#btnSaveOk');b.disabled=true;b.textContent='กำลังบันทึก';
+  try{
+    const r=await apiPost({action:'save',pin:ssGet(SS_PIN),editor:ssGet(SS_EDITOR)||'',note:$('#inNote').value.trim(),data});
+    if(!r.ok) throw new Error(r.error);
+    saved=clone(data);markDirty(false);lsSet(LS_DRAFT,null);editing=false;$('#dlgSave').close();render();
+    setStatus('on',`เชื่อมต่อแล้ว  บันทึกล่าสุด ${fmtDate(r.updatedAt)}${r.updatedBy?' โดย '+r.updatedBy:''}`);
+    toast('บันทึกลง Google Sheet เรียบร้อย');
+  }catch(e){toast('บันทึกไม่สำเร็จ: '+e.message)}
+  finally{b.disabled=false;b.textContent='บันทึก'}
+};
+$('#btnHistory').onclick=async()=>{
+  const ul=$('#histList');
+  if(!online){ul.innerHTML='<li>ต้องเชื่อมต่อ Google Sheet ก่อนจึงจะดูประวัติได้</li>';$('#dlgHistory').showModal();return}
+  ul.innerHTML='<li>กำลังโหลด</li>';$('#dlgHistory').showModal();
+  try{
+    const r=await apiGet({action:'history',limit:30});
+    ul.innerHTML=r.items.length?r.items.map(it=>`<li><span>${fmtDate(it.timestamp)}<br><small>${esc(it.editor||'ไม่ระบุชื่อ')}${it.note?'  '+esc(it.note):''}</small></span>
+      <button class="btn small" data-ver="${it.row}">เปิดฉบับนี้</button></li>`).join(''):'<li>ยังไม่มีประวัติ</li>';
+  }catch(e){ul.innerHTML='<li>โหลดประวัติไม่สำเร็จ</li>'}
+};
+$('#histList').onclick=async e=>{
+  const b=e.target.closest('[data-ver]');if(!b)return;
+  try{
+    const r=await apiGet({action:'version',row:b.dataset.ver});
+    if(!r.ok) throw new Error(r.error);
+    data=normalize(r.data);$('#dlgHistory').close();
+    if(!editing){editing=true}
+    markDirty(true);render();toast('เปิดฉบับเก่าแล้ว กดบันทึกหากต้องการใช้ฉบับนี้');
+  }catch(err){toast('เปิดฉบับนี้ไม่สำเร็จ')}
+};
+$('#btnPrint').onclick=()=>{if(editing){toast('กรุณาบันทึกหรือยกเลิกการแก้ไขก่อนพิมพ์');return}window.print()};
+$('#btnExport').onclick=()=>{
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='connextor-group-plan.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('#btnSettings').onclick=()=>{$('#inApi').value=apiUrl();$('#dlgSettings').showModal()};
+$('#btnSettingsOk').onclick=()=>{lsSet(LS_API,$('#inApi').value.trim()||null);$('#dlgSettings').close();editing=false;load()};
+$('#inImport').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{data=normalize(JSON.parse(await f.text()));editing=true;markDirty(true);$('#dlgSettings').close();render();toast('นำเข้าแล้ว ตรวจสอบและกดบันทึก')}
+  catch(err){toast('ไฟล์ JSON ไม่ถูกต้อง')}
+};
+window.addEventListener('beforeunload',e=>{if(document.body.classList.contains('dirty')){e.preventDefault();e.returnValue=''}});
+window.addEventListener('resize',autoGrow);
+
+load();
+</script>
+</body>
+</html>
